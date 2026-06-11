@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OKYNAWA - Closet Inteligente</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f8f6f2;
+}
+
+header{
+    background:#111;
+    color:white;
+    padding:20px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.hero{
+    text-align:center;
+    padding:100px 20px;
+}
+
+.hero h1{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:20px;
+    color:#555;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:15px 35px;
+    background:#111;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+}
+
+.section{
+    padding:80px 20px;
+    text-align:center;
+}
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    margin-top:40px;
+}
+
+.card{
+    width:280px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.chat-button{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#111;
+    color:white;
+    border:none;
+    font-size:30px;
+    cursor:pointer;
+}
+
+.chat-box{
+    position:fixed;
+    bottom:100px;
+    right:20px;
+    width:350px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,.2);
+    display:none;
+    overflow:hidden;
+}
+
+.chat-header{
+    background:#111;
+    color:white;
+    padding:15px;
+}
+
+.chat-messages{
+    height:300px;
+    overflow-y:auto;
+    padding:15px;
+}
+
+.chat-input{
+    display:flex;
+}
+
+.chat-input input{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-top:1px solid #ddd;
+}
+
+.chat-input button{
+    width:80px;
+    border:none;
+    background:#111;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">OKYNAWA</div>
+
+<nav>
+<a href="#">Início</a>
+<a href="#">Looks</a>
+<a href="#">Closet</a>
+<a href="#">Contato</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Seu Closet Inteligente</h1>
+<p>Organize roupas, monte looks e descubra seu estilo.</p>
+
+<a href="#" class="btn">Começar Agora</a>
+</section>
+
+<section class="section">
+<h2>Como Funciona</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>📸 Cadastre</h3>
+<p>Adicione fotos das suas roupas.</p>
+</div>
+
+<div class="card">
+<h3>👕 Organize</h3>
+<p>Tenha um closet digital completo.</p>
+</div>
+
+<div class="card">
+<h3>✨ Descubra Looks</h3>
+<p>Receba sugestões personalizadas.</p>
+</div>
+
+</div>
+</section>
+
+<button class="chat-button" onclick="toggleChat()">💬</button>
+
+<div class="chat-box" id="chatBox">
+
+<div class="chat-header">
+Assistente OKYNAWA
+</div>
+
+<div class="chat-messages" id="messages">
+<div><b>IA:</b> Olá! Como posso ajudar?</div>
+</div>
+
+<div class="chat-input">
+<input type="text" id="userInput" placeholder="Digite sua pergunta">
+<button onclick="sendMessage()">Enviar</button>
+</div>
+
+</div>
+
+<script>
+
+function toggleChat(){
+    const chat = document.getElementById("chatBox");
+
+    if(chat.style.display === "block"){
+        chat.style.display = "none";
+    }else{
+        chat.style.display = "block";
+    }
+}
+
+function sendMessage(){
+
+    const input = document.getElementById("userInput");
+    const messages = document.getElementById("messages");
+
+    let text = input.value;
+
+    if(text === "") return;
+
+    messages.innerHTML += `<div><b>Você:</b> ${text}</div>`;
+
+    let resposta = "Ainda estou aprendendo.";
+
+    if(text.toLowerCase().includes("look")){
+        resposta = "Posso ajudar você a montar um look incrível.";
+    }
+
+    if(text.toLowerCase().includes("calça")){
+        resposta = "Uma camiseta branca combina muito bem com calça jeans.";
+    }
+
+    if(text.toLowerCase().includes("vestido")){
+        resposta = "Que tal combinar com acessórios neutros?";
+    }
+
+    messages.innerHTML += `<div><b>IA:</b> ${resposta}</div>`;
+
+    input.value = "";
+
+    messages.scrollTop = messages.scrollHeight;
+}
+</script>
+
+</body>
+</html>
